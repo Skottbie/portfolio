@@ -10,42 +10,35 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skottbie.github.io/portfolio/">
   <link rel="preload" href="./cover.webp" as="image">
-  <link rel="stylesheet" href="./reader.css?v=3">
+  <link rel="stylesheet" href="./reader.css?v=4">
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <h1 class="visually-hidden">Tao Ye — Technical Portfolio</h1>
-      <div class="chapter-bar">
-        <a class="section-home" href="#cover" aria-label="Portfolio cover">
-          <img id="section-portrait" src="./portraits/selected-work.png" alt="" width="82" height="81">
-          <span id="section-label">Tao Ye, Selected Work</span>
-        </a>
-        <span class="chapter-rule" aria-hidden="true"></span>
-        <nav class="chapter-tabs" aria-label="Portfolio chapters">
-          <a href="#meituan" aria-label="1 — Meituan GN06" title="Meituan GN06"><span>1</span></a>
-          <a href="#potacademy" aria-label="2 — PoTAcademy" title="PoTAcademy"><span>2</span></a>
-          <a href="#veri" aria-label="3 — Veri Series" title="Veri Series"><span>3</span></a>
-          <a href="#veritax" aria-label="4 — VeriTax" title="VeriTax"><span>4</span></a>
-          <a href="#recast" aria-label="5 — ReCast" title="ReCast"><span>5</span></a>
-        </nav>
-      </div>
-      <div class="reader-tools">
-        <a class="tool-link" id="supporting-link" href="#supporting">Supporting Documents</a>
-        <div class="reading-controls">
-          <div class="zoom" id="zoom" role="group" aria-label="Page zoom" hidden>
-            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-            <button type="button" id="zoom-fit" aria-label="Fit to page width">Fit</button>
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-          </div>
-          <a class="tool-link download" href="./TAOYe-Portfolio.pdf" download>Download PDF</a>
+    <h1 class="visually-hidden">Tao Ye — Technical Portfolio</h1>
+    <div class="chapter-bar">
+      <a class="section-home" href="#cover" aria-label="Tao Ye, portfolio cover">
+        <img src="./portraits/selected-work.png" alt="" width="82" height="81" decoding="async">
+        <span>TAO YE</span>
+      </a>
+      <nav class="chapter-tabs" aria-label="Portfolio chapters">
+        <a href="#meituan">Meituan GN06</a>
+        <a href="#potacademy">PoTAcademy</a>
+        <a href="#veri">Veri Series</a>
+        <a href="#research">Research, Invention &amp; Design</a>
+      </nav>
+      <div class="reading-controls">
+        <div class="zoom" id="zoom" role="group" aria-label="Page zoom" hidden>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit" aria-label="Fit to page width">Fit</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
         </div>
+        <a class="download" href="./TAOYe-Portfolio.pdf" download aria-label="Download PDF" title="Download PDF"><span aria-hidden="true">↓</span> PDF</a>
       </div>
     </div>
   </header>
   <main class="stage">
     <div id="reader" aria-label="Portfolio document" role="region" tabindex="0">
-      <div id="pages" class="pdfViewer removePageBorders"></div>
+      <div id="pages" class="pdfViewer"></div>
       <div id="cover-preview">
         <img src="./cover.webp" alt="Cover of Tao Ye’s technical portfolio" width="1132" height="1600" fetchpriority="high">
         <p id="load-status" role="status" hidden>Open the <a href="./TAOYe-Portfolio.pdf">full PDF</a>.</p>
@@ -53,6 +46,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="./reader.mjs?v=3"></script>
+  <script type="module" src="./reader.mjs?v=4"></script>
 </body>
 </html>
