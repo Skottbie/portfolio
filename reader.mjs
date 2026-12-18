@@ -5,12 +5,13 @@ const chapterPages = new Map([
   ['#veri', 9],
   ['#research', 12],
   ['#supporting', 14],
+  ['#ubc', 15],
 ]);
 
 const reader = document.querySelector('#reader');
 const preview = document.querySelector('#cover-preview');
 const navigation = document.querySelector('nav');
-const documentUrl = new URL('./TAOYe-Portfolio.pdf', import.meta.url).href;
+const documentUrl = new URL('./portfolio-reader.pdf', import.meta.url).href;
 const assetUrl = (path) => new URL(`./pdfjs/${path}`, import.meta.url).href;
 
 function loadViewerStyles() {
