@@ -1,18 +1,44 @@
-const chapterPages = new Map([
-  ['#cover', 1],
-  ['#meituan', 3],
-  ['#potacademy', 6],
-  ['#veri', 9],
+const sections = [
+  { page: 1, hash: '#cover', portrait: 'selected-work', label: 'Tao Ye, Selected Work' },
+  { page: 3, hash: '#meituan', portrait: 'meituan', label: 'Meituan GN06' },
+  { page: 6, hash: '#potacademy', portrait: 'potacademy', label: 'PoTAcademy' },
+  { page: 9, hash: '#veri', portrait: 'veri', label: 'Veri Series' },
+  { page: 11, hash: '#veritax', portrait: 'veritax', label: 'VeriTax' },
+  { page: 12, hash: '#recast', portrait: 'recast', label: 'ReCast' },
+  { page: 13, portrait: 'research', label: 'Research, Invention & Design' },
+  { page: 14, hash: '#supporting', portrait: 'research', label: 'Supporting Documents' },
+];
+
+const additionalDestinations = new Map([
   ['#research', 12],
-  ['#supporting', 14],
   ['#ubc', 15],
 ]);
 
 const reader = document.querySelector('#reader');
 const preview = document.querySelector('#cover-preview');
-const navigation = document.querySelector('nav');
+const header = document.querySelector('.site-header');
+const sectionLabel = document.querySelector('#section-label');
+const sectionPortrait = document.querySelector('#section-portrait');
+const sectionLinks = header.querySelectorAll('.chapter-tabs a, #supporting-link');
 const documentUrl = new URL('./portfolio-reader.pdf', import.meta.url).href;
 const assetUrl = (path) => new URL(`./pdfjs/${path}`, import.meta.url).href;
+let activeSection = sections[0];
+
+function showSection(pageNumber) {
+  const section = sections.findLast(({ page }) => page <= pageNumber);
+  if (section === activeSection) return;
+
+  if (section.portrait !== activeSection.portrait) {
+    sectionPortrait.src = `./portraits/${section.portrait}.png`;
+  }
+  sectionLabel.textContent = section.label;
+  sectionLabel.title = section.label;
+  for (const link of sectionLinks) {
+    if (link.hash === section.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  activeSection = section;
+}
 
 function loadViewerStyles() {
   const link = document.createElement('link');
@@ -59,18 +85,18 @@ async function openReader() {
 
   function goToSection() {
     const hash = window.location.hash || '#cover';
-    const page = chapterPages.get(hash);
+    const page = sections.find((section) => section.hash === hash)?.page ?? additionalDestinations.get(hash);
     if (!page) return;
     viewer.scrollPageIntoView({ pageNumber: page });
-    navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    navigation.querySelector(`a[href="${hash}"]`)?.setAttribute('aria-current', 'location');
   }
+
+  eventBus.on('pagechanging', ({ pageNumber }) => showSection(pageNumber));
 
   eventBus.on('pagesinit', () => {
     viewer.currentScaleValue = 'page-width';
     goToSection();
     window.addEventListener('hashchange', goToSection);
-    document.querySelector('.site-header').addEventListener('click', (event) => {
+    header.addEventListener('click', (event) => {
       const anchor = event.target.closest('a[href^="#"]');
       if (anchor?.hash === window.location.hash) goToSection();
     });

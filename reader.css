@@ -1,8 +1,12 @@
 :root {
   color-scheme: light;
-  font-family: system-ui, sans-serif;
-  background: #eeece8;
-  color: #242721;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #edf0f2;
+  color: #30363b;
+  --rule: #a3b0b9;
+  --accent: #795e74;
+  --control-border: #c6d0d6;
+  --control-hover: #e7edf0;
 }
 
 * { box-sizing: border-box; }
@@ -18,91 +22,155 @@ body {
 
 a { color: inherit; }
 a:focus-visible, button:focus-visible, #reader:focus-visible {
-  outline: 2px solid #286149;
-  outline-offset: 3px;
+  outline: 2px solid #6e4f6a;
+  outline-offset: 2px;
 }
 
-.site-header {
-  background: #fdfcf9;
-  border-bottom: 1px solid #dcdad4;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .header-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0.8rem clamp(0.75rem, 4vw, 2rem) 0.5rem;
+  width: min(calc(100% - 3.25rem), 910px);
+  margin-inline: auto;
+  padding-top: clamp(0.55rem, 2vw, 1rem);
 }
 
-.title-row, .navigation-row {
+.chapter-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.7rem;
+  padding-inline: 0.6rem 0.35rem;
+  border: 1px solid var(--rule);
+  border-bottom-color: #8799a6;
+  border-radius: 9px 9px 1px 1px;
+  background: linear-gradient(180deg, #fdfefe 0%, #f3f6f7 51%, #e2e9ed 52%, #edf2f4 100%);
 }
 
-.title-row { margin-bottom: 0.3rem; }
-h1 { margin: 0; font: 600 clamp(1.25rem, 3vw, 1.7rem)/1.1 Georgia, serif; }
-h1 a { text-decoration: none; }
-h1 span {
-  margin-left: 0.42rem;
-  color: #52584e;
-  font: 500 clamp(0.72rem, 2.5vw, 0.95rem)/1.15 system-ui, sans-serif;
-}
-
-.download {
-  flex: none;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #c9d4ca;
-  border-radius: 5px;
-  background: #edf2eb;
-  color: #244735;
-  font-size: 0.78rem;
-  font-weight: 650;
+.section-home {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
   text-decoration: none;
 }
 
-.download:hover { background: #dde8dd; }
+.section-home img {
+  flex: none;
+  width: 1.95rem;
+  height: auto;
+}
 
-nav {
+#section-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.chapter-rule {
+  flex: 1;
+  min-width: 0.75rem;
+  border-top: 1px dotted #a5b0b7;
+}
+
+.chapter-tabs {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+}
+
+.chapter-tabs a {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.75rem;
+  color: #58656e;
+  font: 700 0.9rem/1 "Trebuchet MS", "Segoe UI", sans-serif;
+  text-decoration: none;
+}
+
+.chapter-tabs span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.65rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.chapter-tabs a:hover span { background: #f8fafb; border-color: var(--control-border); }
+.chapter-tabs a[aria-current] span {
+  background: #f9fafb;
+  border-color: var(--accent);
+  color: #3f313b;
+}
+
+.reader-tools, .reading-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.15rem clamp(0.55rem, 2vw, 1.28rem);
-  padding: 0.15rem 0;
+  column-gap: 0.4rem;
+  row-gap: 0.2rem;
 }
 
-nav a {
-  padding: 0.3rem 0;
-  color: #3f493d;
-  font-size: 0.8rem;
+.reader-tools {
+  justify-content: space-between;
+  min-height: 2.25rem;
+  padding-top: 0.35rem;
+}
+
+.reading-controls { margin-left: auto; }
+
+.tool-link, .zoom {
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: #f8fafb;
+  color: #4d5963;
+}
+
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  padding-inline: 0.55rem;
+  font-size: 0.73rem;
+  font-weight: 650;
   text-decoration: none;
-  text-underline-offset: 0.22em;
+  white-space: nowrap;
 }
 
-nav a:hover, nav a[aria-current] { text-decoration: underline; color: #193f2c; }
+.tool-link:hover, .zoom button:hover { background: var(--control-hover); }
+.tool-link[aria-current] { border-color: var(--accent); color: #3f313b; }
 
 .zoom {
-  flex: none;
   display: flex;
   align-items: center;
-  border: 1px solid #d9dcd5;
-  border-radius: 5px;
 }
 
 .zoom button {
   border: 0;
-  min-width: 2rem;
-  min-height: 1.85rem;
-  padding: 0.15rem 0.45rem;
+  min-width: 1.85rem;
+  min-height: calc(1.8rem - 2px);
+  padding: 0.12rem 0.35rem;
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font: inherit;
+  font: 650 0.82rem/1 "Segoe UI", system-ui, sans-serif;
 }
 
-.zoom button + button { border-left: 1px solid #d9dcd5; }
-.zoom button:hover { background: #edf2eb; }
-#zoom-fit { font-size: 0.76rem; }
+.zoom button + button { border-left: 1px solid var(--control-border); }
+#zoom-fit { font-size: 0.73rem; }
 
 .stage { position: relative; }
 
@@ -120,7 +188,7 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; color: #193f2c; }
   position: absolute;
   inset: 0.65rem 0 auto;
   margin-inline: auto;
-  width: calc(100% - 1rem);
+  width: calc(100% - 40px);
   background: #fff;
   box-shadow: 0 1px 3px #2222;
 }
@@ -130,10 +198,22 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; color: #193f2c; }
 #pages .page { margin-bottom: 0.65rem; box-shadow: 0 1px 3px #2222; }
 
 @media (max-width: 520px) {
-  .header-inner { padding-inline: 0.75rem; }
-  .navigation-row { gap: 0.4rem; }
-  h1 span { display: block; margin: 0.16rem 0 0; }
-  nav a { font-size: 0.73rem; padding-block: 0.23rem; }
-  .zoom button { min-width: 1.5rem; padding-inline: 0.25rem; }
+  .header-inner { width: calc(100% - 1.1rem); }
+  .chapter-bar { gap: 0.25rem; padding-inline: 0.35rem 0.15rem; }
+  .section-home { gap: 0.32rem; }
+  .section-home img { width: 1.65rem; }
+  #section-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    font-size: 0.67rem;
+    letter-spacing: 0.045em;
+  }
+  .chapter-rule { min-width: 0; border: 0; }
+  .chapter-tabs a { width: clamp(2rem, 10vw, 2.65rem); }
+  .chapter-tabs span { width: 1.55rem; }
+  .tool-link { padding-inline: 0.42rem; font-size: 0.7rem; }
+  .zoom button { min-width: 1.65rem; padding-inline: 0.25rem; }
   #reader { scrollbar-gutter: auto; }
 }

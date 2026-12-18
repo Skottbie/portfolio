@@ -10,27 +10,35 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skottbie.github.io/portfolio/">
   <link rel="preload" href="./cover.webp" as="image">
-  <link rel="stylesheet" href="./reader.css">
+  <link rel="stylesheet" href="./reader.css?v=3">
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="title-row">
-        <h1><a href="#cover">Tao Ye <span>Technical Portfolio</span></a></h1>
-        <a class="download" href="./TAOYe-Portfolio.pdf" download>Download PDF</a>
-      </div>
-      <div class="navigation-row">
-        <nav aria-label="Portfolio sections">
-          <a href="#meituan">Meituan GN06</a>
-          <a href="#potacademy">PoTAcademy</a>
-          <a href="#veri">Veri Series</a>
-          <a href="#research">Research, Invention &amp; Design</a>
-          <a href="#supporting">Supporting Documents</a>
+      <h1 class="visually-hidden">Tao Ye — Technical Portfolio</h1>
+      <div class="chapter-bar">
+        <a class="section-home" href="#cover" aria-label="Portfolio cover">
+          <img id="section-portrait" src="./portraits/selected-work.png" alt="" width="82" height="81">
+          <span id="section-label">Tao Ye, Selected Work</span>
+        </a>
+        <span class="chapter-rule" aria-hidden="true"></span>
+        <nav class="chapter-tabs" aria-label="Portfolio chapters">
+          <a href="#meituan" aria-label="1 — Meituan GN06" title="Meituan GN06"><span>1</span></a>
+          <a href="#potacademy" aria-label="2 — PoTAcademy" title="PoTAcademy"><span>2</span></a>
+          <a href="#veri" aria-label="3 — Veri Series" title="Veri Series"><span>3</span></a>
+          <a href="#veritax" aria-label="4 — VeriTax" title="VeriTax"><span>4</span></a>
+          <a href="#recast" aria-label="5 — ReCast" title="ReCast"><span>5</span></a>
         </nav>
-        <div class="zoom" id="zoom" role="group" aria-label="Page zoom" hidden>
-          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" id="zoom-fit" aria-label="Fit to page width">Fit</button>
-          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="reader-tools">
+        <a class="tool-link" id="supporting-link" href="#supporting">Supporting Documents</a>
+        <div class="reading-controls">
+          <div class="zoom" id="zoom" role="group" aria-label="Page zoom" hidden>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-fit" aria-label="Fit to page width">Fit</button>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+          <a class="tool-link download" href="./TAOYe-Portfolio.pdf" download>Download PDF</a>
         </div>
       </div>
     </div>
@@ -45,6 +53,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="./reader.mjs?v=2"></script>
+  <script type="module" src="./reader.mjs?v=3"></script>
 </body>
 </html>
