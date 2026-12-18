@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #eeece8;
+  color: #242721;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible, #reader:focus-visible {
+  outline: 2px solid #286149;
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: #fdfcf9;
+  border-bottom: 1px solid #dcdad4;
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.8rem clamp(0.75rem, 4vw, 2rem) 0.5rem;
+}
+
+.title-row, .navigation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title-row { margin-bottom: 0.3rem; }
+h1 { margin: 0; font: 600 clamp(1.25rem, 3vw, 1.7rem)/1.1 Georgia, serif; }
+h1 a { text-decoration: none; }
+h1 span {
+  margin-left: 0.42rem;
+  color: #52584e;
+  font: 500 clamp(0.72rem, 2.5vw, 0.95rem)/1.15 system-ui, sans-serif;
+}
+
+.download {
+  flex: none;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c9d4ca;
+  border-radius: 5px;
+  background: #edf2eb;
+  color: #244735;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.download:hover { background: #dde8dd; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem clamp(0.55rem, 2vw, 1.28rem);
+  padding: 0.15rem 0;
+}
+
+nav a {
+  padding: 0.3rem 0;
+  color: #3f493d;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+}
+
+nav a:hover, nav a[aria-current] { text-decoration: underline; color: #193f2c; }
+
+.zoom {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9dcd5;
+  border-radius: 5px;
+}
+
+.zoom button {
+  border: 0;
+  min-width: 2rem;
+  min-height: 1.85rem;
+  padding: 0.15rem 0.45rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.zoom button + button { border-left: 1px solid #d9dcd5; }
+.zoom button:hover { background: #edf2eb; }
+#zoom-fit { font-size: 0.76rem; }
+
+.stage { position: relative; }
+
+#reader {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 960px);
+  margin-inline: auto;
+  overflow: auto;
+  padding: 0.65rem 0 1rem;
+  scrollbar-gutter: stable both-edges;
+}
+
+#cover-preview {
+  position: absolute;
+  inset: 0.65rem 0 auto;
+  margin-inline: auto;
+  width: calc(100% - 1rem);
+  background: #fff;
+  box-shadow: 0 1px 3px #2222;
+}
+
+#cover-preview img { display: block; width: 100%; height: auto; }
+#cover-preview p { margin: 0; padding: 1rem; text-align: center; }
+#pages .page { margin-bottom: 0.65rem; box-shadow: 0 1px 3px #2222; }
+
+@media (max-width: 520px) {
+  .header-inner { padding-inline: 0.75rem; }
+  .navigation-row { gap: 0.4rem; }
+  h1 span { display: block; margin: 0.16rem 0 0; }
+  nav a { font-size: 0.73rem; padding-block: 0.23rem; }
+  .zoom button { min-width: 1.5rem; padding-inline: 0.25rem; }
+  #reader { scrollbar-gutter: auto; }
+}

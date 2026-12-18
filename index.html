@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tao Ye — Technical Portfolio</title>
+  <meta name="description" content="Tao Ye’s technical portfolio, featuring work at Meituan GN06, PoTAcademy, and the Veri Series.">
+  <meta property="og:title" content="Tao Ye — Technical Portfolio">
+  <meta property="og:description" content="Selected work in AI engineering, research, and design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skottbie.github.io/portfolio/">
+  <link rel="preload" href="./cover.webp" as="image">
+  <link rel="stylesheet" href="./reader.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="title-row">
+        <h1><a href="#cover">Tao Ye <span>Technical Portfolio</span></a></h1>
+        <a class="download" href="./TAOYe-Portfolio.pdf" download>Download PDF</a>
+      </div>
+      <div class="navigation-row">
+        <nav aria-label="Portfolio sections">
+          <a href="#meituan">Meituan GN06</a>
+          <a href="#potacademy">PoTAcademy</a>
+          <a href="#veri">Veri Series</a>
+          <a href="#research">Research, Invention &amp; Design</a>
+          <a href="#supporting">Supporting Documents</a>
+        </nav>
+        <div class="zoom" id="zoom" role="group" aria-label="Page zoom" hidden>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-fit" aria-label="Fit to page width">Fit</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="stage">
+    <div id="reader" aria-label="Portfolio document" role="region" tabindex="0">
+      <div id="pages" class="pdfViewer removePageBorders"></div>
+      <div id="cover-preview">
+        <img src="./cover.webp" alt="Cover of Tao Ye’s technical portfolio" width="1132" height="1600" fetchpriority="high">
+        <p id="load-status" role="status" hidden>Open the <a href="./TAOYe-Portfolio.pdf">full PDF</a>.</p>
+        <noscript><p>Open the <a href="./TAOYe-Portfolio.pdf">full PDF</a>.</p></noscript>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./reader.mjs"></script>
+</body>
+</html>
